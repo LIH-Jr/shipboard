@@ -1,0 +1,14 @@
+# Add Shipboard to a One-Box server (github.com/LIH-Jr/one-box):
+#   docker compose -f compose.yml -f compose.shipboard.yml up -d
+services:
+  shipboard:
+    image: ghcr.io/lih-jr/shipboard:latest
+    restart: unless-stopped
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    env_file: .env.shipboard
+    volumes:
+      - shipboard-data:/data
+
+volumes:
+  shipboard-data:

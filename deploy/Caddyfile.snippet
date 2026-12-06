@@ -1,0 +1,5 @@
+# Add to the One-Box Caddyfile. Caddy streams Server-Sent Events as they come.
+board.{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy shipboard:8080
+}
